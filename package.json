@@ -1,0 +1,33 @@
+{
+  "name": "medai-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MedAI — ИИ-навигатор по срочности симптомов на казахском и русском (демо для хакатона)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "test": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.92.0",
+    "motion": "^15.0.2",
+    "next": "^16.5.1",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-leaflet": "^5.0.0",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.20",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.0"
+  }
+}
