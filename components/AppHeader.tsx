@@ -2,6 +2,7 @@
 import { motion } from "motion/react";
 import { S } from "@/lib/i18n";
 import type { Lang } from "@/lib/types";
+import { DeskNav, type Tab } from "./TabBar";
 import { MarkFelt } from "./ui";
 
 export function LangSwitch({ lang, onLang, id = "hdr" }: { lang: Lang; onLang: (l: Lang) => void; id?: string }) {
@@ -25,11 +26,16 @@ export default function AppHeader({
   onLang,
   onSos,
   onHome,
+  tab,
+  onTab,
 }: {
   lang: Lang;
   onLang: (l: Lang) => void;
   onSos: () => void;
   onHome?: () => void;
+  /** На десктопе вкладки живут в шапке, а не внизу. */
+  tab?: Tab;
+  onTab?: (t: Tab) => void;
 }) {
   return (
     <div className="ma-header">
@@ -37,6 +43,7 @@ export default function AppHeader({
         <MarkFelt />
         MedAI
       </button>
+      {tab && onTab && <DeskNav lang={lang} tab={tab} onTab={onTab} />}
       <LangSwitch lang={lang} onLang={onLang} />
       <a
         className="ma-sos"

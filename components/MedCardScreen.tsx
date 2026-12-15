@@ -45,7 +45,7 @@ export default function MedCardScreen({
     setProfile((p) => ({ ...p, bloodType: g ? `${g}${sign ?? ""}` : undefined }));
 
   return (
-    <motion.div className="stack gap-xl" variants={listParent} initial="hidden" animate="show">
+    <motion.div className="stack gap-xl page-card" variants={listParent} initial="hidden" animate="show">
       <motion.div variants={listItem} className="stack gap-xs">
         <h1 className="headline-md">{S.cardTitle[lang]}</h1>
         <p className="body-sm muted">{S.cardLead[lang]}</p>
@@ -95,7 +95,7 @@ export default function MedCardScreen({
       <ListEditor lang={lang} k="chronic" title={S.chronic[lang]} profile={profile} setProfile={setProfile} />
       <ListEditor lang={lang} k="meds" title={S.meds[lang]} profile={profile} setProfile={setProfile} />
 
-      <motion.div variants={listItem}>
+      <motion.div variants={listItem} className="page-card__cta">
         <button type="button" className="ma-btn ma-btn--primary ma-btn--block" onClick={onSummary}>
           <FileText size={20} aria-hidden="true" />
           {S.doctorSummary[lang]}

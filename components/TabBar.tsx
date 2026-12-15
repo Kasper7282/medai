@@ -41,3 +41,22 @@ export default function TabBar({ lang, tab, onTab }: { lang: Lang; tab: Tab; onT
     </div>
   );
 }
+
+/** Горизонтальная навигация в шапке — только на десктопе (≥1024px). */
+export function DeskNav({ lang, tab, onTab }: { lang: Lang; tab: Tab; onTab: (t: Tab) => void }) {
+  return (
+    <nav className="desk-nav" aria-label="MedAI">
+      {TABS.map((t) => {
+        const { icon: Icon, label } = META[t];
+        const active = t === tab;
+        return (
+          <button key={t} type="button" className="desk-tab" aria-current={active ? "page" : undefined} onClick={() => onTab(t)}>
+            {active && <motion.span layoutId="desk-ind" className="desk-ind" transition={{ type: "spring", stiffness: 520, damping: 40 }} />}
+            <Icon size={20} strokeWidth={2} aria-hidden="true" />
+            <span>{label[lang]}</span>
+          </button>
+        );
+      })}
+    </nav>
+  );
+}

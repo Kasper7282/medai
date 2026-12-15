@@ -15,7 +15,7 @@ export const DEFAULT_SETTINGS: Settings = {
   onboarded: false,
   bigText: false,
   rural: false,
-  village: "kyzylzhuldyz",
+  village: "erkin",
 };
 export const EMPTY_PROFILE: HealthProfile = { allergies: [], chronic: [], meds: [] };
 

@@ -19,7 +19,7 @@ export default function HistoryScreen({
   onStart: () => void;
 }) {
   return (
-    <div className="stack gap-lg">
+    <div className="stack gap-lg page-narrow">
       <div className="stack gap-xs">
         <h1 className="headline-md">{S.historyTitle[lang]}</h1>
         {history.length > 0 && (

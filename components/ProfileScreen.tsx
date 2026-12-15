@@ -27,7 +27,7 @@ export default function ProfileScreen({
   }, []);
 
   return (
-    <motion.div className="stack gap-xl" variants={listParent} initial="hidden" animate="show">
+    <motion.div className="stack gap-xl page-narrow" variants={listParent} initial="hidden" animate="show">
       <motion.h1 variants={listItem} className="headline-md">
         {S.profileTitle[lang]}
       </motion.h1>

@@ -1,44 +1,38 @@
 /**
- * Справочник медучреждений для демо: Байзакский район Жамбылской области.
- * ВНИМАНИЕ: названия сёл реальные, но координаты примерные, а телефоны — образцы.
+ * Справочник медучреждений для демо: Талдыкорган и сёла вокруг (область Жетісу).
+ * ВНИМАНИЕ: названия населённых пунктов реальные, но координаты примерные, а телефоны — образцы.
  * Перед пилотом справочник собирает и проверяет бэкенд-команда (BACKEND_TODO.md).
  */
 import type { L } from "./i18n";
 import type { Facility, Lang, Level, Specialty, Village } from "./types";
 
+export const REGION: L = { kk: "Жетісу облысы", ru: "область Жетісу" };
+export const CITY: L = { kk: "Талдықорған", ru: "Талдыкорган" };
+
+const CITY_AREA: L = { kk: "Талдықорған қ.ә.", ru: "г.а. Талдыкорган" };
+
 export const VILLAGES: Village[] = [
+  { id: "erkin", name: { kk: "Еркін", ru: "Еркин" }, lat: 45.052, lng: 78.437, district: CITY_AREA },
+  { id: "otenai", name: { kk: "Өтенай", ru: "Отенай" }, lat: 44.998, lng: 78.318, district: CITY_AREA },
   {
-    id: "kyzylzhuldyz",
-    name: { kk: "Қызылжұлдыз", ru: "Кызылжулдыз" },
-    lat: 43.305,
-    lng: 71.655,
-    district: { kk: "Бәйзақ ауданы", ru: "Байзакский район" },
+    id: "eskeldi",
+    name: { kk: "Ескелді", ru: "Ескельди" },
+    lat: 44.93,
+    lng: 78.6,
+    district: { kk: "Ескелді ауданы", ru: "Ескельдинский район" },
   },
   {
-    id: "buryl",
-    name: { kk: "Бурыл", ru: "Бурыл" },
-    lat: 43.071,
-    lng: 71.598,
-    district: { kk: "Бәйзақ ауданы", ru: "Байзакский район" },
-  },
-  {
-    id: "zhalgyztobe",
-    name: { kk: "Жалғызтөбе", ru: "Жалгызтобе" },
-    lat: 43.158,
-    lng: 71.432,
-    district: { kk: "Бәйзақ ауданы", ru: "Байзакский район" },
-  },
-  {
-    id: "botamoinak",
-    name: { kk: "Ботамойнақ", ru: "Ботамойнак" },
-    lat: 42.952,
-    lng: 71.668,
-    district: { kk: "Бәйзақ ауданы", ru: "Байзакский район" },
+    id: "balpyk",
+    name: { kk: "Балпық би", ru: "Балпык би" },
+    lat: 44.893,
+    lng: 78.232,
+    district: { kk: "Көксу ауданы", ru: "Коксуский район" },
   },
 ];
 
 const WEEKDAYS: L = { kk: "Дс–Жм 8:00–17:00", ru: "Пн–Пт 8:00–17:00" };
 const AROUND: L = { kk: "Тәулік бойы", ru: "Круглосуточно" };
+const DAILY: L = { kk: "Күн сайын 8:00–22:00", ru: "Ежедневно 8:00–22:00" };
 
 const fap = (v: Village, dLat: number, dLng: number, n: number): Facility => ({
   id: `fap-${v.id}`,
@@ -47,32 +41,33 @@ const fap = (v: Village, dLat: number, dLng: number, n: number): Facility => ({
   village: v.id,
   lat: v.lat + dLat,
   lng: v.lng + dLng,
-  phone: `+7 726 000 01 0${n}`,
+  phone: `+7 7282 00 01 0${n}`,
   hours: WEEKDAYS,
   specialists: [{ specialty: "none" }],
 });
 
 export const FACILITIES: Facility[] = [
-  ...VILLAGES.map((v, i) => fap(v, 0.002 * (i % 2 ? 1 : -1), 0.003, i + 1)),
+  // В Балпык би — районная больница, отдельного ФАП нет.
+  ...VILLAGES.filter((v) => v.id !== "balpyk").map((v, i) => fap(v, 0.002 * (i % 2 ? 1 : -1), 0.003, i + 1)),
   {
-    id: "amb-buryl",
+    id: "amb-erkin",
     kind: "ambulatory",
-    name: { kk: "Бурыл дәрігерлік амбулаториясы", ru: "Врачебная амбулатория с. Бурыл" },
-    village: "buryl",
-    lat: 43.074,
-    lng: 71.603,
-    phone: "+7 726 000 02 01",
+    name: { kk: "Еркін дәрігерлік амбулаториясы", ru: "Врачебная амбулатория с. Еркин" },
+    village: "erkin",
+    lat: 45.049,
+    lng: 78.431,
+    phone: "+7 7282 00 02 01",
     hours: { kk: "Дс–Сб 8:00–18:00", ru: "Пн–Сб 8:00–18:00" },
     specialists: [{ specialty: "therapist" }, { specialty: "pediatrician" }],
   },
   {
-    id: "crb-sarykemer",
+    id: "crb-karabulak",
     kind: "crb",
-    name: { kk: "Бәйзақ аудандық орталық ауруханасы", ru: "Байзакская ЦРБ" },
-    village: "sarykemer",
-    lat: 42.998,
-    lng: 71.507,
-    phone: "+7 726 000 03 00",
+    name: { kk: "Ескелді аудандық ауруханасы, Қарабұлақ", ru: "Ескельдинская ЦРБ, Карабулак" },
+    village: "karabulak",
+    lat: 44.908,
+    lng: 78.487,
+    phone: "+7 7282 00 03 00",
     hours: AROUND,
     allDay: true,
     emergencyRoom: true,
@@ -84,17 +79,37 @@ export const FACILITIES: Facility[] = [
       { specialty: "gynecologist" },
       { specialty: "neurologist", days: { kk: "сейсенбі мен бейсенбі", ru: "вторник и четверг" } },
       { specialty: "cardiologist", days: { kk: "дүйсенбі мен сәрсенбі", ru: "понедельник и среда" } },
+    ],
+  },
+  {
+    id: "crb-balpyk",
+    kind: "crb",
+    name: { kk: "Көксу аудандық ауруханасы, Балпық би", ru: "Коксуская ЦРБ, Балпык би" },
+    village: "balpyk",
+    lat: 44.896,
+    lng: 78.227,
+    phone: "+7 7282 00 03 10",
+    hours: AROUND,
+    allDay: true,
+    emergencyRoom: true,
+    specialists: [
+      { specialty: "therapist" },
+      { specialty: "pediatrician" },
+      { specialty: "surgeon" },
+      { specialty: "traumatologist" },
+      { specialty: "gynecologist" },
+      { specialty: "cardiologist", days: { kk: "сәрсенбі", ru: "среда" } },
       { specialty: "ent", days: { kk: "жұма", ru: "пятница" } },
     ],
   },
   {
-    id: "obl-taraz",
+    id: "obl-taldykorgan",
     kind: "regional",
-    name: { kk: "Облыстық көпбейінді аурухана, Тараз", ru: "Областная многопрофильная больница, Тараз" },
-    village: "taraz",
-    lat: 42.9,
-    lng: 71.366,
-    phone: "+7 726 000 04 00",
+    name: { kk: "Облыстық көпбейінді аурухана, Талдықорған", ru: "Многопрофильная областная больница, Талдыкорган" },
+    village: "taldykorgan",
+    lat: 45.012,
+    lng: 78.392,
+    phone: "+7 7282 00 04 00",
     hours: AROUND,
     allDay: true,
     emergencyRoom: true,
@@ -103,27 +118,38 @@ export const FACILITIES: Facility[] = [
     ).map((specialty) => ({ specialty })),
   },
   {
-    id: "child-taraz",
+    id: "child-taldykorgan",
     kind: "children",
-    name: { kk: "Облыстық балалар ауруханасы, Тараз", ru: "Областная детская больница, Тараз" },
-    village: "taraz",
-    lat: 42.887,
-    lng: 71.395,
-    phone: "+7 726 000 05 00",
+    name: { kk: "Облыстық балалар ауруханасы, Талдықорған", ru: "Областная детская больница, Талдыкорган" },
+    village: "taldykorgan",
+    lat: 45.024,
+    lng: 78.366,
+    phone: "+7 7282 00 05 00",
     hours: AROUND,
     allDay: true,
     emergencyRoom: true,
     specialists: [{ specialty: "pediatrician" }, { specialty: "surgeon" }, { specialty: "neurologist" }],
   },
   {
-    id: "pharm-sarykemer",
+    id: "pharm-taldykorgan",
     kind: "pharmacy",
-    name: { kk: "Дәріхана, Сарыкемер", ru: "Аптека, Сарыкемер" },
-    village: "sarykemer",
-    lat: 42.994,
-    lng: 71.512,
-    phone: "+7 726 000 06 00",
-    hours: { kk: "Күн сайын 8:00–22:00", ru: "Ежедневно 8:00–22:00" },
+    name: { kk: "Дәріхана, Талдықорған", ru: "Аптека, Талдыкорган" },
+    village: "taldykorgan",
+    lat: 45.017,
+    lng: 78.378,
+    phone: "+7 7282 00 06 00",
+    hours: DAILY,
+    specialists: [],
+  },
+  {
+    id: "pharm-karabulak",
+    kind: "pharmacy",
+    name: { kk: "Дәріхана, Қарабұлақ", ru: "Аптека, Карабулак" },
+    village: "karabulak",
+    lat: 44.905,
+    lng: 78.492,
+    phone: "+7 7282 00 06 10",
+    hours: DAILY,
     specialists: [],
   },
 ];

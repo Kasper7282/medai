@@ -4,7 +4,7 @@ import { Clock, MapPin, Phone, Stethoscope, Video, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { buildRoute, facilitiesFor, FACILITIES, KIND_LABEL, VILLAGES, villageById } from "@/lib/facilities";
+import { buildRoute, facilitiesFor, FACILITIES, KIND_LABEL, REGION, VILLAGES, villageById } from "@/lib/facilities";
 import { S, SPECIALTY } from "@/lib/i18n";
 import type { Lang } from "@/lib/types";
 import type { NearbyIntent } from "./App";
@@ -43,7 +43,7 @@ export default function NearbyScreen({
       <motion.div className="stack gap-xs" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
         <span className="label-caps primary-text">{S.ruralTitle[lang]}</span>
         <h1 className="headline-md">{S.nearbyTitle[lang]}</h1>
-        <p className="body-sm muted">{v.district[lang]}, {lang === "kk" ? "Жамбыл облысы" : "Жамбылская область"}</p>
+        <p className="body-sm muted">{v.district[lang]}, {REGION[lang]}</p>
       </motion.div>
 
       <AnimatePresence>

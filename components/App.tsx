@@ -6,7 +6,6 @@ import { decodeSummary, type SummaryPayload } from "@/lib/summary";
 import { useHistory, useProfile, useSettings } from "@/lib/store";
 import type { HistoryRecord, Level, Specialty } from "@/lib/types";
 import AppHeader from "./AppHeader";
-import BrandPanel from "./BrandPanel";
 import EmergencyScreen from "./EmergencyScreen";
 import HistoryScreen from "./HistoryScreen";
 import HomeScreen from "./HomeScreen";
@@ -121,19 +120,18 @@ export default function App() {
 
   if (!ready) return <div className="shell" aria-busy="true" />;
 
-  const wide = tab === "nearby";
-
   return (
     <MotionConfig reducedMotion="user">
-      <div className="shell" data-wide={wide}>
-        <BrandPanel lang={lang} />
-        <motion.div className="app-col" data-wide={wide} layout="size" transition={{ duration: 0.4, ease: EASE_OUT }}>
+      <div className="shell">
+        <div className="app-col" data-tab={tab}>
           <header className="app-head">
             <AppHeader
               lang={lang}
               onLang={(l) => setSettings((s) => ({ ...s, lang: l }))}
               onSos={() => openOverlay({ kind: "emergency" })}
               onHome={() => goTab("home")}
+              tab={tab}
+              onTab={goTab}
             />
           </header>
 
@@ -201,7 +199,7 @@ export default function App() {
           <nav className="app-tabs" aria-label="MedAI">
             <TabBar lang={lang} tab={tab} onTab={goTab} />
           </nav>
-        </motion.div>
+        </div>
       </div>
 
       <AnimatePresence>
